@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TaskNova</title>
+
+  <!-- FAVICON -->
+
+  <link 
+  rel="icon" 
+  type="image/png" 
+  href="favicon.png"
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <!-- NAME POPUP -->
+
+  <div class="popup" id="namePopup">
+
+    <div class="popupBox">
+
+      <h2>Welcome To TaskNova ✨</h2>
+
+      <p>Enter your name</p>
+
+      <input 
+      type="text"
+      id="usernameInput"
+      placeholder="Your Name"
+      >
+
+      <button onclick="saveUsername()">
+        Continue
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="app" id="app">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+      <div>
+
+        <div class="logo">
+          ✔ TaskNova
+        </div>
+
+        <div class="menu">
+
+          <div class="activeMenu" onclick="showDashboard(this)">
+            🏠 Dashboard
+          </div>
+
+          <div onclick="filterTasks('all',this)">
+            📋 All Tasks
+          </div>
+
+          <div onclick="filterTasks('important',this)">
+            ⭐ Important
+          </div>
+
+          <div onclick="filterTasks('completed',this)">
+            ✅ Completed
+          </div>
+
+          <div onclick="filterTasks('pending',this)">
+            ⏳ Pending
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="bottom">
+
+        <button 
+        class="darkBtn"
+        id="modeBtn"
+        onclick="toggleMode()"
+        >
+          ☀️ Light Mode
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main">
+
+      <!-- TOP -->
+
+      <div class="top">
+
+        <div>
+
+          <h1 id="greeting"></h1>
+
+          <p>
+            Organize your day beautifully with TaskNova.
+          </p>
+
+        </div>
+
+        <!-- PROFILE -->
+
+        <div class="profile" onclick="toggleProfileMenu()">
+
+          <div class="profileCircle" id="profileLetter">
+            S
+          </div>
+
+          <div class="profileInfo">
+
+            <h3 id="profileName">
+              Sanchita Koli
+            </h3>
+
+            <div class="profileBottom">
+
+              <span>
+                Productivity Mode ✨
+              </span>
+
+              <span class="profileArrow">
+                ▼
+              </span>
+
+            </div>
+
+            </div>
+
+          <!-- PROFILE MENU -->
+
+          <div class="profileMenu" id="profileMenu">
+
+            <button onclick="changeName()">
+              ✏ Change Name
+            </button>
+
+            <button onclick="showStats()">
+              📊 Productivity Stats
+            </button>
+
+            <button onclick="showMotivation()">
+              ✨ Daily Motivation
+            </button>
+
+            <button onclick="clearAllTasks()">
+              🗑 Clear Tasks
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- INPUT -->
+
+      <div class="inputBox">
+
+        <input 
+        type="text"
+        id="taskInput"
+        placeholder="Enter your task..."
+        >
+
+        <input 
+        type="date"
+        id="taskDate"
+        >
+
+        <input 
+        type="time"
+        id="taskTime"
+        onclick="this.showPicker()"
+         >
+
+        <button onclick="addTask()">
+          Add Task
+        </button>
+
+      </div>
+
+      <!-- CARDS -->
+
+      <div class="cards">
+
+        <div class="card blue">
+
+          <h2 id="totalTasks">
+            0
+          </h2>
+
+          <p>Total Tasks</p>
+
+        </div>
+
+        <div class="card orange">
+
+          <h2 id="pendingTasks">
+            0
+          </h2>
+
+          <p>Pending</p>
+
+        </div>
+
+        <div class="card green">
+
+          <h2 id="completedTasks">
+            0
+          </h2>
+
+          <p>Completed</p>
+
+        </div>
+
+        <div class="card pink">
+
+          <h2 id="todayTasks">
+            0
+          </h2>
+
+          <p>Today's Tasks</p>
+
+        </div>
+
+      </div>
+
+      <!-- SEARCH -->
+
+      <div class="searchBox">
+
+        <input
+        type="text"
+        id="searchInput"
+        placeholder="Search tasks..."
+        onkeyup="renderTasks()"
+        >
+
+        <span>
+          🔍
+        </span>
+
+      </div>
+
+      <!-- TASKS -->
+
+      <div 
+      class="tasks"
+      id="taskContainer"
+      ></div>
+
+      <!-- EMPTY -->
+
+      <div 
+      class="emptyBox"
+      id="emptyBox"
+      >
+
+        <h2>
+          No Such Result Found 😔
+        </h2>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- EDIT MODAL -->
+
+  <div class="modal" id="editModal">
+
+    <div class="modalBox">
+
+      <h2>Edit Task</h2>
+
+      <input 
+      type="text"
+      id="editTaskInput"
+      >
+
+      <input 
+      type="date"
+      id="editTaskDate"
+      >
+
+      <input 
+      type="time"
+      id="editTaskTime"
+      >
+
+      <div class="modalButtons">
+
+        <button 
+        class="saveBtn"
+        onclick="saveEdit()"
+        >
+          Save
+        </button>
+
+        <button 
+        class="cancelBtn"
+        onclick="closeModal()"
+        >
+          Cancel
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
